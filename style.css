@@ -1,0 +1,272 @@
+:root {
+  color-scheme: dark;
+  --ink: #fff3d8;
+  --muted: #aebdd1;
+  --light: #ffda95;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #040b16;
+  color: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+p {
+  margin: 0;
+}
+body {
+  background: radial-gradient(ellipse at 30% 60%, #0e2941 0%, transparent 67%);
+  min-height: 100svh;
+}
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100svh;
+  gap: clamp(46px, 8vw, 144px);
+  padding: 32px 5vw;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+summary:hover {
+  color: var(--light);
+}
+.view {
+  position: relative;
+  width: min(48vw, 51svh);
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 86px #0005;
+}
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9/16;
+  touch-action: pan-y;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.viewbar,
+#clue {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.viewbar {
+  bottom: 2.1%;
+  font-size: 12px;
+  color: #c1d1df;
+}
+.viewbar button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  border: 0;
+  padding: 9px 3px;
+}
+.viewbar svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#clue {
+  justify-content: center;
+  top: 14.9%;
+  font-family: "Songti SC", serif;
+  font-size: clamp(14px, 2svh, 22px);
+  letter-spacing: 0.14em;
+  pointer-events: none;
+}
+.copy {
+  width: min(382px, 39vw);
+  padding: 26px 0;
+}
+.brand,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.brand {
+  letter-spacing: 0.29em;
+  font:
+    13px Georgia,
+    serif;
+  letter-spacing: 0.28em;
+  color: var(--light);
+}
+h1,
+.lead {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+}
+h1 {
+  margin: 38px 0 18px;
+  font-size: clamp(48px, 5vw, 74px);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+}
+.lead {
+  font-size: clamp(19px, 1.6vw, 25px);
+  line-height: 1.78;
+  letter-spacing: 0.06em;
+  color: #cad5df;
+}
+.actions,
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 32px;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input {
+  font: inherit;
+  border: 1px solid #7892b577;
+  background: transparent;
+  color: var(--ink);
+  padding: 13px 8px;
+  border-radius: 7px;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--light);
+  color: var(--light);
+}
+.actions button:first-child {
+  background: var(--light);
+  color: #1c1611;
+  border: 0;
+  font-weight: 600;
+}
+.actions button:first-child:hover {
+  background: #ffedcc;
+}
+input {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  margin-top: 5px;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  padding: 11px;
+}
+label,
+.hint,
+details {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.hint {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+form .actions,
+.fields {
+  margin-top: 18px;
+}
+details {
+  padding: 18px 0;
+  border-top: 1px solid #a9bcd435;
+  border-bottom: 1px solid #a9bcd435;
+}
+details p {
+  margin-top: 14px;
+}
+#notice {
+  min-height: 42px;
+  font-size: 14px;
+  padding: 9px 0;
+  color: #98e3d7;
+  overflow-wrap: anywhere;
+}
+footer {
+  margin-top: 32px;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+@media (max-width: 760px) {
+  body {
+    background: #040b16;
+  }
+  main {
+    display: block;
+    max-width: 510px;
+    margin: auto;
+    padding: 0 0 45px;
+  }
+  .view {
+    width: 100%;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .copy {
+    width: 100%;
+    padding: 0 6.5vw;
+    display: flex;
+    flex-direction: column;
+  }
+  .actions,
+  form {
+    order: -2;
+  }
+  .actions {
+    margin-top: 14px;
+  }
+  #notice {
+    order: -1;
+  }
+  .brand {
+    font-size: 11px;
+  }
+  .brand img {
+    width: 22px;
+  }
+  h1 {
+    font-size: 38px;
+    margin: 16px 0 9px;
+  }
+  .lead {
+    font-size: 18px;
+    margin-bottom: 24px;
+  }
+  .viewbar {
+    font-size: 11px;
+  }
+  footer {
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  .viewbar span {
+    display: none;
+  }
+  .actions {
+    font-size: 14px;
+  }
+}

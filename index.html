@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#040b16" />
+    <meta
+      name="description"
+      content="1,314 只萤火虫，在空中说一句话，在水里藏另一句。把你想说的话写进这片湖。"
+    />
+    <meta property="og:title" content="水里有话 · Underlight" />
+    <meta property="og:description" content="等风停一下，再看水里。" />
+    <meta property="og:image" content="https://yhq777.github.io/underlight/evening.jpg" />
+    <title>水里有话 · Underlight</title>
+    <link rel="icon" href="moon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <section class="view">
+        <canvas
+          aria-label="萤火虫聚在水面上，形成两句不同的话。横向拖动可以看到深度。"
+          width="720"
+          height="1280"
+        ></canvas>
+        <div class="viewbar">
+          <button id="replay" aria-label="重播">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.9 8.1M4 4v6h6" /></svg>重播
+          </button>
+          <span>横向拖动，换个角度看</span>
+          <button id="save">
+            <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>存图
+          </button>
+        </div>
+        <p id="clue">等风停一下，再看水里。</p>
+      </section>
+      <section class="copy">
+        <div class="brand"><img src="moon.svg" width="29" height="29" alt="" /> UNDERLIGHT</div>
+        <h1>水里有话</h1>
+        <p class="lead">把说出口的写在天上，<br />没说出口的，留给倒影。</p>
+        <div class="actions">
+          <button id="write">写一张自己的</button>
+          <button id="share">复制分享链接</button>
+        </div>
+        <form hidden>
+          <div class="fields">
+            <label
+              >天上<input name="air" required maxlength="8" autocomplete="off" value="晚安"
+            /></label>
+            <label
+              >水里<input name="water" required maxlength="8" autocomplete="off" value="想你"
+            /></label>
+          </div>
+          <p class="hint">上下各写 1 到 4 个字，字数相同。分享链接会带上这两句话。</p>
+          <div class="actions">
+            <button>放飞萤火虫</button><button type="button" id="cancel">取消</button>
+          </div>
+        </form>
+        <p id="notice" role="status"></p>
+        <details>
+          <summary>为什么倒影能变成另一句话？</summary>
+          <p>
+            空中只有一群萤火虫。沿着你的视线，把一只萤火虫向远处挪，你会看到它停在原位，水里的亮点却移动了。给每个亮点都找一个合适的深度，两句话就能同时出现。
+          </p>
+          <p>
+            这里用平行投影模拟水面反射。光点只能落在两个字都有笔画的竖列上。有些字会缺几笔，换个近义词试试。
+          </p>
+        </details>
+        <footer>
+          1,314 只萤火虫　·　<a href="https://github.com/yhq777/underlight">源代码 ↗</a>　<a
+            href="https://yhq777.github.io/?lang=zh"
+            >yhq777 ↗</a
+          >
+        </footer>
+      </section>
+    </main>
+    <noscript>请启用 JavaScript 看萤火虫和倒影。</noscript>
+  </body>
+</html>
