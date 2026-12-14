@@ -2,12 +2,9 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#040b16" />
-    <meta
-      name="description"
-      content="1,314 只萤火虫，在空中说一句话，在水里藏另一句。把你想说的话写进这片湖。"
-    />
+    <meta name="description" content="1,314 只萤火虫，在空中说一句话，在水里藏另一句。把你想说的话写进这片湖。" />
     <meta property="og:title" content="水里有话 · Underlight" />
     <meta property="og:description" content="等风停一下，再看水里。" />
     <meta property="og:image" content="https://yhq777.github.io/underlight/evening.jpg" />
@@ -18,63 +15,70 @@
   </head>
   <body>
     <main>
-      <section class="view">
-        <canvas
-          aria-label="萤火虫聚在水面上，形成两句不同的话。横向拖动可以看到深度。"
-          width="720"
-          height="1280"
-        ></canvas>
-        <div class="viewbar">
-          <button id="replay" aria-label="重播">
-            <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.9 8.1M4 4v6h6" /></svg>重播
+      <canvas tabindex="0" aria-label="横向拖动或按左右方向键，松开后回到湖面正前方" width="720" height="1280"></canvas>
+      <header>
+        <a class="brand" href="https://yhq777.github.io/?lang=zh" aria-label="Underlight · 返回 yhq777 主页">
+          <img src="moon.svg" width="32" height="32" alt="" /> <span>Underlight</span>
+        </a>
+        <nav aria-label="作品">
+          <button id="replay">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.9 8.1M4 4v6h6"/></svg>重播
           </button>
-          <span>横向拖动，换个角度看</span>
           <button id="save">
-            <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>存图
+            <svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>存图
+          </button>
+          <button id="explain" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5h-1m1-3h.01"/></svg>原理
+          </button>
+        </nav>
+      </header>
+      <section class="title" aria-label="故事">
+        <h1>水里有话</h1>
+        <p>把说出口的写在天上，<br>没说出口的，留给倒影。</p>
+      </section>
+      <div class="write">
+        <p id="clue">等风停一下，再看水里。</p>
+        <div class="actions">
+          <button id="write" class="gold" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><path d="m5 14 11-11 5 5-11 11-7 2 2-7Zm8-8 5 5M5 14l5 5"/></svg>写一张自己的
+          </button>
+          <button id="share">
+            <svg viewBox="0 0 24 24"><path d="M13 6h3a5 5 0 0 1 0 10h-3M11 8H8a5 5 0 0 0 0 10h3m-3-6h8" transform="rotate(-40 12 12)"/></svg>复制分享链接
           </button>
         </div>
-        <p id="clue">等风停一下，再看水里。</p>
-      </section>
-      <section class="copy">
-        <div class="brand"><img src="moon.svg" width="29" height="29" alt="" /> UNDERLIGHT</div>
-        <h1>水里有话</h1>
-        <p class="lead">把说出口的写在天上，<br />没说出口的，留给倒影。</p>
-        <div class="actions">
-          <button id="write">写一张自己的</button>
-          <button id="share">复制分享链接</button>
-        </div>
-        <form hidden>
-          <div class="fields">
-            <label
-              >天上<input name="air" required maxlength="8" autocomplete="off" value="晚安"
-            /></label>
-            <label
-              >水里<input name="water" required maxlength="8" autocomplete="off" value="想你"
-            /></label>
-          </div>
-          <p class="hint">上下各写 1 到 4 个字，字数相同。分享链接会带上这两句话。</p>
-          <div class="actions">
-            <button>放飞萤火虫</button><button type="button" id="cancel">取消</button>
-          </div>
-        </form>
-        <p id="notice" role="status"></p>
-        <details>
-          <summary>为什么倒影能变成另一句话？</summary>
-          <p>
-            空中只有一群萤火虫。沿着你的视线，把一只萤火虫向远处挪，你会看到它停在原位，水里的亮点却移动了。给每个亮点都找一个合适的深度，两句话就能同时出现。
-          </p>
-          <p>
-            这里用平行投影模拟水面反射。光点只能落在两个字都有笔画的竖列上。有些字会缺几笔，换个近义词试试。
-          </p>
-        </details>
-        <footer>
-          1,314 只萤火虫　·　<a href="https://github.com/yhq777/underlight">源代码 ↗</a>　<a
-            href="https://yhq777.github.io/?lang=zh"
-            >yhq777 ↗</a
-          >
-        </footer>
-      </section>
+      </div>
+      <footer>
+        <span>1,314 只萤火虫</span>
+        <a href="https://github.com/yhq777/underlight">源代码 ↗</a>
+      </footer>
+      <p id="notice" role="status"></p>
     </main>
+    <dialog id="editor" aria-labelledby="editTitle">
+      <button class="close" id="cancel" aria-label="取消"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <h2 id="editTitle">写给谁的晚安？</h2>
+      <form>
+        <div class="fields">
+          <label>天上<input name="air" required maxlength="8" autocomplete="off" value="晚安" autofocus /></label>
+          <label>水里<input name="water" required maxlength="8" autocomplete="off" value="想你" /></label>
+        </div>
+        <p class="hint">每行 1 到 4 个字，两行字数相同。收到链接的人能读到这两句话。</p>
+        <div class="pairs" role="group" aria-label="换一组试试">
+          <button type="button">晚安 / 想你</button>
+          <button type="button">上班 / 摸鱼</button>
+          <button type="button">月亮 / 故乡</button>
+        </div>
+        <p id="error" role="alert"></p>
+        <button class="gold" type="submit">放飞萤火虫</button>
+      </form>
+    </dialog>
+    <dialog id="story" aria-labelledby="storyTitle">
+      <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <h2 id="storyTitle">为什么倒影会变？</h2>
+      <p>夜空和湖里，都是这 1,314 只萤火虫。把一只萤火虫沿着你的视线悄悄挪远一点，它看起来停在原处，倒影却换了位置。</p>
+      <p>每一只都找到刚好的深度，两句话就同时出现了。横向拖动画面，或按住键盘左右方向键，就能看见它们各自藏在哪儿。</p>
+      <p class="hint">这里用平行投影模拟反射。光点只能落在上下两字都有笔画的竖列，有些字会缺几笔。换个近义词试试。</p>
+      <a href="https://github.com/yhq777/underlight">查看投影公式与源代码 ↗</a>
+    </dialog>
     <noscript>请启用 JavaScript 看萤火虫和倒影。</noscript>
   </body>
 </html>

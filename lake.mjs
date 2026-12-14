@@ -1,7 +1,6 @@
 import { random, ease, position, makeCloud, duration } from "./geometry.mjs";
 const w = 1080,
   h = 1920,
-  cx = 517,
   horizon = 944;
 const tau = 2 * Math.PI;
 function gradient(g, colors) {
@@ -15,7 +14,11 @@ function glow(ctx, x, y, r, color) {
   ctx.fillStyle = g;
   ctx.fillRect(x - r, y - r, r * 2, r * 2);
 }
-function mountains(c) {
+// Rebuild the shoreline at the current aspect ratio. Keep the original
+// portrait projection for exports, so a wide screen never stretches letters.
+function mountains(c, live = false, moonY = 387) {
+  const w = c.canvas.width;
+  const stretch = w / 1080;
   const rng = random(572);
   c.fillStyle = gradient(c.createLinearGradient(0, 0, 0, horizon), [
     [0, "#020816"],
@@ -33,21 +36,39 @@ function mountains(c) {
     [1, "#030710"],
   ]);
   c.fillRect(0, horizon, w, h - horizon);
-  glow(c, 228, 280, 458, "#19599a66");
-  glow(c, 900, 694, 420, "#457e9b45");
-  for (let i = 0; i < 2000; i++) {
+  glow(c, 228 * stretch, 280, 458, "#19599a66");
+  glow(c, 900 * stretch, 694, 420, "#457e9b45");
+  for (let i = 0; i < 2000 * stretch; i++) {
     const x = rng() * w,
       y = rng() * 831,
       s = 0.24 + rng() ** 4 * 1.94;
     c.fillStyle = "rgba(190,218,244," + (0.13 + 0.77 * rng()) + ")";
     c.fillRect(x, y, s, s);
   }
-  // Three planes of pine-covered hills and their low-contrast reflections.
+  if (live) {
+    // A band of fine, cool stars crossing the scene, kept clear of the words.
+    const stars = random(920);
+    for (let i = 0; i < 2900 * stretch; i++) {
+      const x = stars() * w;
+      const y = 245 + 495 * x / w + 190 * (stars() + stars() + stars() - 1.5);
+      const size = .4 + stars() ** 6 * 1.9;
+      c.fillStyle = "rgba(189,229,247," + (stars() * .32) + ")";
+      c.fillRect(x, y, size, size);
+    }
+    for (let i = 0; i < 18 * stretch; i++) {
+      const x = stars() * w;
+      const y = 40 + stars() * 740;
+      glow(c, x, y, 7 + stars() * 25, "#70bfe635");
+      c.fillStyle = "#b0d3ee";
+      c.fillRect(x - 1, y - 1, 2.2, 2.2);
+    }
+  }
+  // Four planes of pine-covered hills and their low-contrast reflections.
   for (let layer = 0; layer < 4; layer++) {
     const side = layer % 2 === 0 ? 1 : -1;
     const xs = [];
     for (let i = 0; i <= w; i++) {
-      const d = (side * (i - 530)) / 540;
+      const d = (side * (i / stretch - 530)) / 540;
       const m =
         14 +
         Math.max(0, d + 0.32 - 0.08 * layer) * (156 - 14 * layer) +
@@ -56,7 +77,7 @@ function mountains(c) {
         horizon -
         m *
           (1 +
-            0.18 * Math.sin(i * 0.018 + layer * 6) +
+            0.18 * Math.sin(i / stretch * 0.018 + layer * 6) +
             0.061 * Math.cos(i * 0.053 + layer) +
             0.017 * Math.sin(i * 0.213)) +
         layer * 5;
@@ -77,7 +98,7 @@ function mountains(c) {
       c.fill();
       for (let i = 0; i < w; i += 1 + Math.floor(rng() * 4)) {
         if (xs[i] > horizon - 11) continue;
-        const height = (layer + 1) * (1 + 8 * rng()) * (0.23 + Math.abs(i - 500) / 550);
+        const height = (layer + 1) * (1 + 8 * rng()) * (0.23 + Math.abs(i / stretch - 500) / 550);
         const top = xs[i] - height;
         c.beginPath();
         c.moveTo(i, top);
@@ -94,8 +115,27 @@ function mountains(c) {
       c.restore();
     }
   }
-  const x = 827,
-    y = 387;
+  if (live) {
+    // Tiny clusters of lit windows on the far bank. Their reflections
+    // break into increasingly long strokes as they approach the viewer.
+    const village = random(733);
+    for (const edge of [0.08, 0.18, 0.76, 0.83]) {
+      for (let j = 0; j < 8; j++) {
+        const x = (edge + village() * 0.085) * w;
+        const y = horizon - 3 - village() ** 2 * 24;
+        const r = 0.8 + village() * 2;
+        glow(c, x, y, r * 8, "#f8a45766");
+        c.fillStyle = "#ffdda9";
+        c.fillRect(x, y, r, r);
+        c.fillStyle = "#ffc88353";
+        for (let k = 0; k < 7; k++) {
+          c.fillRect(x - 3 + village() * 7, horizon + k * (2 + 6 * village()), 1 + village() * 8, .8);
+        }
+      }
+    }
+  }
+  const x = live ? w * .818 : 827,
+    y = moonY;
   glow(c, x, y, 180, "#f9dc995b");
   glow(c, x, y, 78, "#fbe6ae5b");
   c.fillStyle = "#fff5d4";
@@ -111,7 +151,7 @@ function mountains(c) {
     y + 42 * Math.sin(-0.38),
   );
   c.fill();
-  for (let i = 0; i < 1660; i++) {
+  for (let i = 0; i < 1660 * stretch; i++) {
     const v = rng() ** 1.3;
     c.fillStyle = "rgba(153,208,237," + (0.019 + rng() * 0.14) + ")";
     c.fillRect(w * rng(), horizon + v * 966, 1 + rng() * (6 + 49 * v), 0.34 + rng() * 1.6);
@@ -191,7 +231,15 @@ function lantern(makeCanvas, color, core) {
   return el;
 }
 export function createScene(makeCanvas) {
-  const bg = mountains(makeCanvas(w, h).getContext("2d"));
+  let portrait, landscape, lastMoon;
+  function background(width, live, moonY) {
+    if (!live) return portrait ??= mountains(makeCanvas(w, h).getContext("2d"));
+    if (landscape?.width !== width || lastMoon !== moonY) {
+      lastMoon = moonY;
+      landscape = mountains(makeCanvas(width, h).getContext("2d"), true, moonY);
+    }
+    return landscape;
+  }
   const lights = [
     lantern(makeCanvas, "#ffab35", "#fff9c8"),
     lantern(makeCanvas, "#ffd564", "#fff8c7"),
@@ -210,28 +258,47 @@ export function createScene(makeCanvas) {
   function setWords(a, b) {
     cloud = makeCloud(a, b, (letter) => mask(letter, makeCanvas));
   }
-  function draw(c, t, yaw = 0) {
+  function draw(c, t, yaw = 0, live = false) {
+    const ratio = c.canvas.width / c.canvas.height;
+    // Panoramas show a lower slice of the sky but keep the camera square.
+    const viewHeight = live && ratio > 1.25 ? Math.max(1340, 1920 / Math.min(1.4, ratio)) : h;
+    const viewWidth = live ? viewHeight * ratio : w;
+    const width = Math.min(4096, Math.ceil(viewWidth));
+    const cx = live ? viewWidth / 2 : 517;
+    const moon = live ? viewWidth * .818 : 827;
     const phi = (t * tau) / duration;
     const wind = ease((t - 4.65) / 1.48) * (1 - ease((t - 7.17) / 1.83));
     c.save();
-    c.scale(c.canvas.width / w, c.canvas.height / h);
-    c.drawImage(bg, 0, 0, w, h);
+    c.scale(c.canvas.width / viewWidth, c.canvas.height / viewHeight);
+    const top = live ? Math.max(0, horizon - viewHeight * .5) : 0;
+    const moonY = live && ratio > 1.25 ? top + viewHeight * .25 : 245;
+    c.translate(0, -top);
+    c.drawImage(background(width, live, moonY), 0, 0, viewWidth, h);
     c.globalCompositeOperation = "lighter";
-    for (const [x, u, v, k] of glints) {
+    for (const [u0, u, v, k] of glints) {
+      const x = u0 * viewWidth / w;
       const y = horizon + u * u * 847,
         dx = Math.pow(u, 1.7) * 131;
-      const nearMoon = Math.abs(x - 827) < 22 + 65 * u && y < 1610;
+      const nearMoon = Math.abs(x - moon) < 22 + 65 * u && y < 1610;
       c.fillStyle = nearMoon ? "#edc781" : "#79c8e2";
       c.globalAlpha =
         (nearMoon ? 0.28 : 0.11) * (0.5 + 0.5 * Math.cos(phi * (5 + Math.floor(v * 5)) + k * 42));
       c.fillRect(x + Math.sin(phi * 3 + k * 9) * (9 + u * 15), y, 2 + v * (23 + dx), 0.6 + u * 1.8);
     }
     for (const [x0, y0, a, k] of dust) {
-      let x = x0 + 46 * Math.sin(phi * 2 + a),
+      let x = x0 * viewWidth / w + 46 * Math.sin(phi * 2 + a),
         y = y0 + 62 * Math.cos(phi + a * 2);
       const big = 1 + Math.pow(k, 4) * 65;
       c.globalAlpha = 0.11 + (0.22 + 0.32 * k) * (0.5 + 0.5 * Math.sin(phi * 3 + a));
       c.drawImage(lights[y < horizon ? 1 : 2], x - big / 2, y - big / 2, big, big);
+    }
+    c.save();
+    if (live) {
+      // Leave space above the scene for the title and below for the controls.
+      const scale = Math.min(1, viewWidth / 892, viewHeight / (ratio > 1.25 ? 1520 : 1970));
+      c.translate(cx, horizon);
+      c.scale(scale, scale);
+      c.translate(-cx, -horizon);
     }
     for (const p of cloud) {
       const [x, u, v, fly] = position(p, t, yaw);
@@ -265,9 +332,10 @@ export function createScene(makeCanvas) {
       c.lineWidth = 2.5 * (1 - f);
       c.globalAlpha = Math.sin(f * Math.PI) * 0.56;
       c.beginPath();
-      c.ellipse(548, 1194, 520 * f, 119 * f, 0, 0, tau);
+      c.ellipse(live ? cx : 548, 1194, 520 * f, 119 * f, 0, 0, tau);
       c.stroke();
     }
+    c.restore();
     c.restore();
   }
   return { setWords, draw };
